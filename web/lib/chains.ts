@@ -26,12 +26,12 @@ export const qieTestnet = defineChain({
   rpcUrls: {
     default: {
       http: [
-        "https://rpc1testnet.qie.digital",
+        "https://rpc4testnet.qie.digital",
         "https://rpc2testnet.qie.digital",
         "https://rpc3testnet.qie.digital",
-        "https://rpc4testnet.qie.digital",
         "https://rpc5testnet.qie.digital",
         "https://rpc6testnet.qie.digital",
+        "https://rpc1testnet.qie.digital",
       ],
     },
   },
@@ -40,4 +40,7 @@ export const qieTestnet = defineChain({
 });
 
 /** Testnet unless NEXT_PUBLIC_NETWORK=mainnet, so nobody spends real funds by accident. */
-export const activeChain = process.env.NEXT_PUBLIC_NETWORK === "mainnet" ? qieMainnet : qieTestnet;
+const base = process.env.NEXT_PUBLIC_NETWORK === "mainnet" ? qieMainnet : qieTestnet;
+/** Optional override (comma-separated RPC URLs), e.g. a local node for testing. */
+const override = process.env.NEXT_PUBLIC_RPC_URLS?.split(",").filter(Boolean);
+export const activeChain = override ? { ...base, rpcUrls: { default: { http: override } } } : base;

@@ -1,6 +1,9 @@
 "use client";
 
+import { useEffect } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useReadContract, useReadContracts } from "wagmi";
+import type { Media } from "./media";
 import { CONTRACT, configured, releaseAtOf, autoReleaseAtOf } from "./contract";
 
 export type Listing = {
@@ -11,6 +14,7 @@ export type Listing = {
   title: string;
   area: string;
   uri: string;
+  media?: Media | null;
 };
 
 export type BookingRow = {
@@ -30,26 +34,40 @@ export type BookingRow = {
 
 const ids = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 
+let freshUntil = 0;
+/** Call after a transaction so the next listings fetch skips the 20 s edge cache. */
+export function markFresh() {
+  freshUntil = Date.now() + 60_000;
+}
+
+type ListingsPayload = { listings: (Omit<Listing, "price"> & { price: string })[] };
+const CACHE_KEY = "lairhub:listings:v1";
+
+async function fetchListings(): Promise<Listing[]> {
+  const r = await fetch(freshUntil > Date.now() ? "/api/listings?fresh=1" : "/api/listings");
+  if (!r.ok) throw new Error("Could not load listings");
+  const raw = await r.text();
+  try {
+    localStorage.setItem(CACHE_KEY, raw);
+  } catch {}
+  return (JSON.parse(raw) as ListingsPayload).listings.map((l) => ({ ...l, price: BigInt(l.price) }));
+}
+
 export function useListings() {
-  const count = useReadContract({ ...CONTRACT, functionName: "listingCount", query: { enabled: configured } });
-  const n = Number(count.data ?? 0n);
-  const res = useReadContracts({
-    contracts: ids(n).map((id) => ({ ...CONTRACT, functionName: "listings" as const, args: [BigInt(id)] as const })),
-    query: { enabled: configured && n > 0 },
-  });
-  const listings: Listing[] = (res.data ?? []).flatMap((r, i) => {
-    if (r.status !== "success") return [];
-    const [host, price, active, title, area, uri] = r.result as readonly [
-      `0x${string}`,
-      bigint,
-      boolean,
-      string,
-      string,
-      string,
-    ];
-    return [{ id: i + 1, host, price, active, title, area, uri }];
-  });
-  return { listings, isLoading: count.isLoading || res.isLoading };
+  const qc = useQueryClient();
+  const q = useQuery({ queryKey: ["listings"], queryFn: fetchListings, enabled: configured, staleTime: 15_000 });
+  // Paint last visit's rooms instantly while the fresh list loads.
+  useEffect(() => {
+    if (qc.getQueryData(["listings"])) return;
+    try {
+      const raw = localStorage.getItem(CACHE_KEY);
+      if (raw) {
+        const listings = (JSON.parse(raw) as ListingsPayload).listings.map((l) => ({ ...l, price: BigInt(l.price) }));
+        qc.setQueryData(["listings"], listings, { updatedAt: 0 });
+      }
+    } catch {}
+  }, [qc]);
+  return { listings: q.data ?? [], isLoading: configured && !q.data && q.isLoading };
 }
 
 export function useBookings() {

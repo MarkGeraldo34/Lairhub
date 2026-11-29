@@ -5,6 +5,7 @@ import { useWaitForTransactionReceipt, useWriteContract } from "wagmi";
 import { useQueryClient } from "@tanstack/react-query";
 import { CONTRACT } from "@/lib/contract";
 import { activeChain } from "@/lib/chains";
+import { markFresh } from "@/lib/hooks";
 
 type Props = {
   label: string;
@@ -24,6 +25,7 @@ export default function TxButton({ label, functionName, args, value, disabled, v
 
   useEffect(() => {
     if (receipt.isSuccess) {
+      markFresh();
       qc.invalidateQueries();
       onDone?.();
     }

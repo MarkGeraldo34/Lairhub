@@ -2,3 +2,7 @@
 NEXTJS_ENV=development
 KEEPER_PRIVATE_KEY=
 CRON_SECRET=
+# Telegram phone verification (see README steps): create a bot with @BotFather
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_BOT_USERNAME=
+TELEGRAM_WEBHOOK_SECRET=

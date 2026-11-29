@@ -72,3 +72,33 @@ export default function ListingCard({ listing, media }: { listing: Listing; medi
 
       {listing.active ? (
         <div className="lc-ticket">
+          <label>
+            Pick your night
+            <input type="date" min={nightToISO(todayNight())} value={date} onChange={(e) => setDate(e.target.value)} />
+          </label>
+          {valid && taken.data === true && <p className="err small">That night is already booked.</p>}
+          {valid && taken.data === false && <p className="ok small">{formatNight(night!)} is free.</p>}
+          {mine ? (
+            <p className="small muted">This is your listing.</p>
+          ) : !isConnected ? (
+            <p className="small muted">Connect your wallet to book.</p>
+          ) : (
+            <TxButton
+              label={`Book & pay ${formatEther(listing.price)} QIE`}
+              functionName="bookNight"
+              args={[BigInt(listing.id), BigInt(night ?? 0)]}
+              value={listing.price}
+              disabled={!valid || taken.data === true}
+              onDone={() => setDate("")}
+            />
+          )}
+          <p className="lc-escrow">🔒 Held in escrow until you confirm your stay</p>
+        </div>
+      ) : (
+        <div className="lc-ticket">
+          <p className="small muted">Not accepting guests right now.</p>
+        </div>
+      )}
+    </article>
+  );
+}

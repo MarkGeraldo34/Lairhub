@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Providers from "./providers";
 import Header from "@/components/Header";
+import ScrollFX from "@/components/ScrollFX";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,13 +15,23 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0e1120",
+  themeColor: "#08141c",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Hide .reveal elements before first paint (only when motion is allowed) so there is no flash. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('fx')",
+          }}
+        />
+      </head>
       <body>
+        <ScrollFX />
         <Providers>
           <Header />
           <main className="wrap">{children}</main>

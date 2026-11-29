@@ -8,8 +8,8 @@
   // confirmed or disputed within the 24h confirm window.
   "triggers": { "crons": ["0 10 * * *"] },
 
-  // Calls the main app Worker directly (no public URL needed). Deploy the "lairhub" Worker first.
-  "services": [{ "binding": "LAIRHUB", "service": "lairhub" }],
+  // Calls the main app Worker directly (no public URL needed). Deploy the "lairhub01" Worker first.
+  "services": [{ "binding": "LAIRHUB", "service": "lairhub01" }],
 
   "observability": { "enabled": true }
 

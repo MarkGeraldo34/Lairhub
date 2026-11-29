@@ -38,3 +38,41 @@ export default function Home() {
       </section>
 
       <section id="rooms" className="rooms">
+        <h2 className="reveal">Rooms open tonight</h2>
+        {isLoading && (
+          <div className="grid" aria-label="Loading rooms">
+            {[0, 1, 2].map((i) => (
+              <div className="card skel" key={i} />
+            ))}
+          </div>
+        )}
+        {!isLoading && shown.length === 0 && (
+          <p className="muted reveal">
+            {q.trim()
+              ? `No rooms in "${q.trim()}" yet. Try a nearby area, or be the first — open your spare room from the Host tab.`
+              : "No rooms yet. Be the first — open your spare room from the Host tab."}
+          </p>
+        )}
+        <div className="grid">
+          {shown.map((l, i) => (
+            <div className="reveal" style={d((i % 3) * 90)} key={l.id}>
+              <ListingCard listing={l} media={l.media} />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <HowItWorks />
+
+      <section className="cta reveal">
+        <div>
+          <h2>Got a spare room?</h2>
+          <p className="muted">List it in minutes. Get paid in QIE the morning after your guest confirms.</p>
+        </div>
+        <Link href="/host" className="btn">
+          Open your spare room →
+        </Link>
+      </section>
+    </>
+  );
+}

@@ -3,6 +3,7 @@
 import { useAccount } from "wagmi";
 import { formatEther } from "viem";
 import TxButton from "@/components/TxButton";
+import HostContact from "@/components/HostContact";
 import PendingBanner from "@/components/PendingBanner";
 import { useBookings, useListings } from "@/lib/hooks";
 import { BOOKED, DAY, FREE_CANCEL_WINDOW, STATUS } from "@/lib/contract";
@@ -53,6 +54,7 @@ export default function Trips() {
                   )}
                   {windowClosed && <span className="muted"> The confirm window has closed; the host can now collect payment.</span>}
                 </div>
+                {b.status !== 3 && <HostContact listingId={b.listingId} />}
               </div>
               <div className="actions">
                 {canConfirm && canDispute && (
