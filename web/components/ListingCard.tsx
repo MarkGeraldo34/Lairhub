@@ -65,7 +65,14 @@ export default function ListingCard({ listing, media }: { listing: Listing; medi
           <details className="lc-rules">
             <summary>House rules</summary>
             <p>{media.houseRules}</p>
-            <p className="muted small">The host&apos;s phone number is shared with you once you book.</p>
+            <div className="lc-note">
+              <span className="lc-note-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16">
+                  <path d="M6.6 3h3l1.5 4-2 1.3a11 11 0 0 0 5.6 5.6l1.3-2 4 1.5v3A2.6 2.6 0 0 1 17.4 19C10.6 18.6 5.4 13.4 5 6.6A2.6 2.6 0 0 1 6.6 3z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <span>The host&apos;s phone number is shared with you once you book.</span>
+            </div>
           </details>
         )}
       </div>
