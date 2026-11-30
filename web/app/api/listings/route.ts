@@ -60,13 +60,14 @@ export async function GET(req: Request) {
           if (id && MANIFEST_ID.test(id)) {
             const obj = await b.get(`m-${id}.json`);
             if (obj) {
-              const m = await obj.json<{ photos: string[]; video: string; videoSeconds: number; houseRules?: string }>();
+              const m = await obj.json<{ photos: string[]; video: string; videoSeconds: number; houseRules?: string; hostName?: string }>();
               if (m.houseRules && m.photos.length >= MIN_PHOTOS && m.videoSeconds >= MIN_VIDEO_SECONDS - 0.5) {
                 media = {
                   photos: m.photos.map((k) => `/api/media/f/${k}`),
                   video: `/api/media/f/${m.video}`,
                   videoSeconds: m.videoSeconds,
                   houseRules: m.houseRules,
+                  hostName: m.hostName,
                 };
               }
             }

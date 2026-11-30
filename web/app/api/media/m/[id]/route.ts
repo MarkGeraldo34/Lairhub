@@ -9,13 +9,13 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
   if (!MANIFEST_ID.test(id)) return NextResponse.json({ error: "not found" }, { status: 404 });
   const obj = await bucket().get(`m-${id}.json`);
   if (!obj) return NextResponse.json({ error: "not found" }, { status: 404 });
-  const m = (await obj.json()) as { photos: string[]; video: string; videoSeconds: number; houseRules?: string };
+  const m = (await obj.json()) as { photos: string[]; video: string; videoSeconds: number; houseRules?: string; hostName?: string };
   if (!m.houseRules || m.photos.length < MIN_PHOTOS || m.videoSeconds < MIN_VIDEO_SECONDS - 0.5) {
     return NextResponse.json({ error: "invalid" }, { status: 404 });
   }
   const url = (k: string) => `/api/media/f/${k}`;
   return NextResponse.json(
-    { photos: m.photos.map(url), video: url(m.video), videoSeconds: m.videoSeconds, houseRules: m.houseRules },
+    { photos: m.photos.map(url), video: url(m.video), videoSeconds: m.videoSeconds, houseRules: m.houseRules, hostName: m.hostName },
     { headers: { "cache-control": "public, max-age=300" } },
   );
 }

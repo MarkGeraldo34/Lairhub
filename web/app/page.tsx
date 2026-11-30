@@ -26,7 +26,13 @@ export default function Home() {
             <i /> Rooms open tonight across Nigeria
           </span>
           <h1 className="reveal" style={d(90)}>
-            A bed for tonight.
+            The <span className="h1-hl">
+              cheapest
+              <svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M3 12 C 60 3, 120 3, 180 8 S 270 14, 297 5" />
+              </svg>
+            </span>{" "}
+            bed for <span className="h1-moon">tonight</span>.
           </h1>
           <p className="reveal" style={d(180)}>
             Book a spare room from any Nigerian local for one night. Your payment is held safely, and the local is paid only after you confirm your stay.
