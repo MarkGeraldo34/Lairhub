@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Providers from "./providers";
+import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ScrollFX from "@/components/ScrollFX";
 import "./globals.css";
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Providers>
           <Header />
           <main className="wrap">{children}</main>
+          <Footer />
         </Providers>
       </body>
     </html>

@@ -21,7 +21,8 @@ export const abi = parseAbi([
   "function withdraw()",
 ]);
 
-export const CONTRACT_ADDRESS = (process.env.NEXT_PUBLIC_CONTRACT_ADDRESS || "") as `0x${string}`;
+// Lower-cased on purpose: a mixed-case address with a wrong checksum (easy to get from copy/paste) makes viem refuse to send.
+export const CONTRACT_ADDRESS = (process.env.NEXT_PUBLIC_CONTRACT_ADDRESS || "").trim().toLowerCase() as `0x${string}`;
 export const configured = /^0x[0-9a-fA-F]{40}$/.test(CONTRACT_ADDRESS);
 
 export const CONTRACT = { address: CONTRACT_ADDRESS, abi, chainId: activeChain.id } as const;

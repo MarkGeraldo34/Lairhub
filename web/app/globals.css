@@ -488,3 +488,19 @@ html[data-scrolled="false"] .bar { background: transparent; border-color: transp
 .h1-moon { font-style: italic; font-weight: 700; background: linear-gradient(95deg, #fff 20%, #bfe3f2); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @keyframes hlDraw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .h1-hl path { animation: none; stroke-dashoffset: 0; } }
+
+/* Footer */
+.ft { margin-top: 70px; border-top: 1px solid var(--line); background: linear-gradient(180deg, rgba(13, 31, 42, 0.6), #060f15); padding-top: 44px; }
+.ft-in { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 32px; }
+.ft-logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; color: var(--text); text-decoration: none; }
+.ft-brand p { color: var(--muted); font-size: 0.92rem; line-height: 1.5; max-width: 30ch; margin: 12px 0 16px; }
+.ft-net { display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.ft-net i { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.ft-net[data-live="true"] { color: var(--ok); border-color: #24503a; }
+.ft-net[data-live="true"] i { background: var(--ok); box-shadow: 0 0 10px var(--ok); animation: pulse 2.2s ease-in-out infinite; }
+.ft-col { display: flex; flex-direction: column; gap: 4px; }
+.ft-col h4 { margin: 0 0 8px; font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lamp); }
+.ft-col a { color: var(--muted); text-decoration: none; font-size: 0.94rem; padding: 7px 0; width: fit-content; transition: color .2s, transform .2s; }
+.ft-col a:hover { color: var(--text); transform: translateX(3px); }
+.ft-base { display: flex; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; margin-top: 36px; padding-top: 18px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(31, 61, 77, 0.6); color: var(--muted); font-size: 0.8rem; }
+@media (max-width: 760px) { .ft-in { grid-template-columns: 1fr 1fr; } .ft-brand { grid-column: 1 / -1; } .ft { margin-top: 50px; } }

@@ -8,7 +8,7 @@ const STEPS = [
 /** Scroll-linked: the line fills and each step lights up as you scroll through the section. */
 export default function HowItWorks() {
   return (
-    <section className="hiw" aria-labelledby="hiw-title">
+    <section id="how" className="hiw" aria-labelledby="hiw-title">
       <h2 id="hiw-title" className="reveal">
         How a night works
       </h2>
