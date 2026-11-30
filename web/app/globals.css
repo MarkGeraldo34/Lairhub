@@ -289,24 +289,6 @@ html[data-scrolled="false"] .bar { background: transparent; border-color: transp
 
 /* --- how it works: scroll-linked --- */
 .hiw { padding: 50px 0 30px; }
-.hiw-track { position: relative; margin-top: 30px; display: grid; gap: 22px; padding-left: 58px; }
-.hiw-line { position: absolute; left: 21px; top: 8px; bottom: 8px; width: 2px; background: var(--line); border-radius: 2px; }
-.hiw-line span { position: absolute; inset: 0; transform-origin: top; transform: scaleY(var(--p, 0)); background: linear-gradient(180deg, var(--lamp), var(--lamp2)); box-shadow: 0 0 14px rgba(246, 185, 94, 0.6); border-radius: 2px; }
-.hiw-step { --on: clamp(0, calc((var(--p, 0) - var(--t, 0)) * 9), 1); position: relative; opacity: calc(0.35 + 0.65 * var(--on)); transform: translateY(calc((1 - var(--on)) * 18px)); }
-.hiw-dot { position: absolute; left: -58px; top: 6px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 1.15rem; background: var(--bg2); border: 1px solid var(--line); box-shadow: 0 0 calc(var(--on) * 22px) rgba(246, 185, 94, calc(var(--on) * 0.55)); border-color: rgba(246, 185, 94, calc(0.15 + var(--on) * 0.7)); }
-.hiw-card { padding: 16px 20px; border-radius: 16px; background: linear-gradient(180deg, rgba(18, 42, 56, 0.85), rgba(14, 33, 44, 0.9)); border: 1px solid var(--line); }
-.hiw-n { font-size: 0.74rem; letter-spacing: 0.14em; color: var(--lamp); }
-.hiw-card h3 { margin: 2px 0 4px; font-size: 1.12rem; }
-.hiw-card p { margin: 0; color: var(--muted); font-size: 0.95rem; max-width: 560px; }
-@media (min-width: 860px) {
-  .hiw-track { grid-template-columns: repeat(4, 1fr); padding: 64px 0 0; gap: 18px; }
-  .hiw-line { left: 22px; right: 22px; top: 21px; bottom: auto; width: auto; height: 2px; }
-  .hiw-line span { transform-origin: left; transform: scaleX(var(--p, 0)); }
-  .hiw-dot { left: 0; top: -64px; }
-  .hiw-step { transform: translateY(calc((1 - var(--on)) * 22px)); }
-  .hiw-card { height: 100%; }
-}
-
 /* --- host call-to-action --- */
 .cta { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin: 40px 0 10px; padding: 28px clamp(18px, 4vw, 36px); border-radius: 22px; border: 1px solid rgba(246, 185, 94, 0.3); background: radial-gradient(600px 220px at 85% 0%, rgba(246, 185, 94, 0.18), transparent 70%), linear-gradient(180deg, #0f2733, #0b1c26); }
 .cta h2 { margin: 0 0 4px; }
@@ -325,7 +307,7 @@ html[data-scrolled="false"] .bar { background: transparent; border-color: transp
   .win, .l-stars i, .scene-mist, .scene-moon, .eyebrow i { animation: none; }
   .scene-layer, .hero-in { transform: none !important; }
   .hiw-step { opacity: 1; transform: none; }
-  .hiw-line span { transform: none; }
+  .hiw-seg i { transform: none; }
 }
 
 .gal-dots { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
@@ -519,3 +501,27 @@ details.lc-taken > summary:focus-visible { outline: 2px solid var(--lamp); outli
 .lc-taken-body b { color: var(--text); font-weight: 600; }
 @keyframes takenIn { from { opacity: 0; transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { .lc-taken-body { animation: none; } .lc-chev { transition: none; } }
+
+/* --- How a night works --- */
+.hiw { padding: 56px 0 30px; }
+.hiw-lead { max-width: 52ch; margin: 0 0 6px; }
+.hiw-track { --gap: 16px; position: relative; margin-top: 34px; display: grid; gap: var(--gap); }
+.hiw-step { --on: clamp(0, calc((var(--p, 0) - var(--t, 0)) * 9), 1); --seg: clamp(0, calc((var(--p, 0) - var(--t, 0)) * 4), 1); position: relative; display: grid; grid-template-columns: 48px 1fr; column-gap: 16px; opacity: calc(0.4 + 0.6 * var(--on)); transform: translateY(calc((1 - var(--on)) * 16px)); }
+.hiw-top { position: relative; }
+.hiw-node { position: relative; z-index: 1; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; color: color-mix(in srgb, var(--lamp) calc(var(--on) * 100%), var(--muted)); background: var(--bg2); border: 1.5px solid rgba(246, 185, 94, calc(0.2 + var(--on) * 0.7)); box-shadow: 0 0 calc(var(--on) * 24px) rgba(246, 185, 94, calc(var(--on) * 0.5)); }
+.hiw-seg { position: absolute; left: 23px; top: 48px; bottom: calc(var(--gap) * -1); width: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.hiw-seg i { position: absolute; inset: 0; transform-origin: top; transform: scaleY(var(--seg)); background: linear-gradient(180deg, var(--lamp), var(--lamp2)); box-shadow: 0 0 12px rgba(246, 185, 94, 0.6); }
+.hiw-step:last-child .hiw-seg { display: none; }
+.hiw-card { position: relative; overflow: hidden; padding: 18px 20px 20px; border-radius: 18px; background: linear-gradient(180deg, rgba(18, 42, 56, 0.85), rgba(14, 33, 44, 0.92)); border: 1px solid var(--line); border-color: rgba(246, 185, 94, calc(0.12 + var(--on) * 0.3)); }
+.hiw-when { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lamp); padding: 4px 10px; border-radius: 999px; background: rgba(246, 185, 94, 0.1); border: 1px solid rgba(246, 185, 94, 0.25); }
+.hiw-card h3 { margin: 12px 0 6px; font-size: 1.15rem; }
+.hiw-card p { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+.hiw-n { position: absolute; right: 14px; top: 2px; font-size: 3.6rem; font-weight: 800; line-height: 1; color: rgba(246, 185, 94, 0.07); pointer-events: none; }
+@media (min-width: 860px) {
+  .hiw-track { grid-template-columns: repeat(4, 1fr); }
+  .hiw-step { display: block; transform: translateY(calc((1 - var(--on)) * 22px)); }
+  .hiw-top { height: 48px; margin-bottom: 14px; }
+  .hiw-seg { left: 60px; right: calc(var(--gap) * -1); top: 23px; bottom: auto; width: auto; height: 2px; }
+  .hiw-seg i { transform-origin: left; transform: scaleX(var(--seg)); }
+  .hiw-card { height: calc(100% - 62px); }
+}
