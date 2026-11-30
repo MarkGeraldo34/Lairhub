@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "functions": {
+    "/api/keeper": {
+      "maxDuration": 60
+    }
+  }
+}

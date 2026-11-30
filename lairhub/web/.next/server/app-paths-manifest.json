@@ -1,0 +1,21 @@
+{
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/host-contact/route": "app/api/host-contact/route.js",
+  "/api/keeper/route": "app/api/keeper/route.js",
+  "/api/listings/route": "app/api/listings/route.js",
+  "/api/media/f/[key]/route": "app/api/media/f/[key]/route.js",
+  "/api/media/m/[id]/route": "app/api/media/m/[id]/route.js",
+  "/api/media/manifest/route": "app/api/media/manifest/route.js",
+  "/api/media/upload/route": "app/api/media/upload/route.js",
+  "/api/telegram/setup/route": "app/api/telegram/setup/route.js",
+  "/api/telegram/start/route": "app/api/telegram/start/route.js",
+  "/api/telegram/status/route": "app/api/telegram/status/route.js",
+  "/api/telegram/webhook/route": "app/api/telegram/webhook/route.js",
+  "/apple-icon.png/route": "app/apple-icon.png/route.js",
+  "/host/page": "app/host/page.js",
+  "/icon.svg/route": "app/icon.svg/route.js",
+  "/manifest.webmanifest/route": "app/manifest.webmanifest/route.js",
+  "/page": "app/page.js",
+  "/trips/page": "app/trips/page.js"
+}

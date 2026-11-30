@@ -6,6 +6,7 @@ import { formatEther } from "viem";
 import { CONTRACT } from "@/lib/contract";
 import { dateToNight, nightToISO, todayNight, formatNight, shortAddr } from "@/lib/format";
 import type { Listing } from "@/lib/hooks";
+import DeleteListing from "./DeleteListing";
 import Gallery from "./Gallery";
 import TxButton from "./TxButton";
 import type { Media } from "@/lib/media";
@@ -86,7 +87,10 @@ export default function ListingCard({ listing, media }: { listing: Listing; medi
           {valid && taken.data === true && <p className="err small">That night is already booked.</p>}
           {valid && taken.data === false && <p className="ok small">{formatNight(night!)} is free.</p>}
           {mine ? (
-            <p className="small muted">This is your listing.</p>
+            <>
+              <p className="small muted">This is your listing.</p>
+              <DeleteListing listing={listing} />
+            </>
           ) : !isConnected ? (
             <p className="small muted">Connect your wallet to book.</p>
           ) : (

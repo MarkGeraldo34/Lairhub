@@ -1,0 +1,21 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/api/host-contact/route": "/api/host-contact",
+  "/api/keeper/route": "/api/keeper",
+  "/api/listings/route": "/api/listings",
+  "/api/media/f/[key]/route": "/api/media/f/[key]",
+  "/api/media/m/[id]/route": "/api/media/m/[id]",
+  "/api/media/manifest/route": "/api/media/manifest",
+  "/api/media/upload/route": "/api/media/upload",
+  "/api/telegram/setup/route": "/api/telegram/setup",
+  "/api/telegram/start/route": "/api/telegram/start",
+  "/api/telegram/status/route": "/api/telegram/status",
+  "/api/telegram/webhook/route": "/api/telegram/webhook",
+  "/apple-icon.png/route": "/apple-icon.png",
+  "/host/page": "/host",
+  "/icon.svg/route": "/icon.svg",
+  "/manifest.webmanifest/route": "/manifest.webmanifest",
+  "/page": "/",
+  "/trips/page": "/trips"
+}

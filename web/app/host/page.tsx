@@ -7,6 +7,7 @@ import TxButton from "@/components/TxButton";
 import MediaUploader from "@/components/MediaUploader";
 import TelegramVerify from "@/components/TelegramVerify";
 import PendingBanner from "@/components/PendingBanner";
+import DeleteListing from "@/components/DeleteListing";
 import { useBookings, useListings } from "@/lib/hooks";
 import { BOOKED, STATUS } from "@/lib/contract";
 import { formatNight, formatTime, shortAddr } from "@/lib/format";
@@ -40,7 +41,8 @@ export default function Host() {
   if (!isConnected) return <p className="muted">Connect your wallet to host guests.</p>;
 
   const me = address!.toLowerCase();
-  const mine = listings.filter((l) => l.host.toLowerCase() === me);
+  // A deleted listing is switched off with its details cleared, so it is left out here.
+  const mine = listings.filter((l) => l.host.toLowerCase() === me && (l.active || l.uri));
   const incoming = bookings.filter((b) => b.host.toLowerCase() === me).reverse();
   const parsed = parsePrice(price);
   const phoneOk = normalizePhone(phone);
@@ -133,12 +135,15 @@ export default function Host() {
                 {l.area} · {formatEther(l.price)} QIE / night · {l.active ? "visible" : "paused"}{!mediaId(l.uri) && " · hidden: no photos/video"}
               </div>
             </div>
+            <div className="actions">
             <TxButton
-              label={l.active ? "Pause" : "Resume"}
-              functionName="updateListing"
-              args={[BigInt(l.id), l.price, !l.active, l.uri]}
-              variant="ghost"
-            />
+                label={l.active ? "Pause" : "Resume"}
+                functionName="updateListing"
+                args={[BigInt(l.id), l.price, !l.active, l.uri]}
+                variant="ghost"
+              />
+              <DeleteListing listing={l} compact />
+            </div>
           </div>
         ))}
       </div>
