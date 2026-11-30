@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useAccount, useConnect, useConnectors, useDisconnect, useSwitchChain } from "wagmi";
+import { useAccount, useDisconnect, useSwitchChain } from "wagmi";
+import WalletPicker from "@/components/WalletPicker";
 import { activeChain } from "@/lib/chains";
 import { configured } from "@/lib/contract";
 import { shortAddr } from "@/lib/format";
@@ -10,8 +11,6 @@ import { shortAddr } from "@/lib/format";
 export default function Header() {
   const path = usePathname();
   const { address, isConnected, chainId } = useAccount();
-  const connect = useConnect();
-  const connectors = useConnectors();
   const { disconnect } = useDisconnect();
   const switchChain = useSwitchChain();
 
@@ -42,9 +41,7 @@ export default function Header() {
                 </button>
               </>
             ) : (
-              <button onClick={() => connect.mutate({ connector: connectors[0] })} disabled={connect.isPending}>
-                {connect.isPending ? "Connecting…" : "Connect QIE Wallet"}
-              </button>
+              <WalletPicker />
             )}
           </div>
         </div>
@@ -63,7 +60,6 @@ export default function Header() {
           </button>
         </div>
       )}
-      {connect.error && <div className="notice">{connect.error.message}</div>}
     </>
   );
 }

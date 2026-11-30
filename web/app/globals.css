@@ -388,3 +388,21 @@ html[data-scrolled="false"] .bar { background: transparent; border-color: transp
 .del-c { margin-top: 0; }
 .del-c button.danger { width: auto; }
 .lc-ticket .del button { min-height: 0; }
+
+/* Wallet picker */
+.wp-back { position: fixed; inset: 0; z-index: 100; background: rgba(4, 9, 14, 0.72); backdrop-filter: blur(6px); display: flex; align-items: flex-end; justify-content: center; padding: 0; animation: wpf .2s ease; }
+.wp { width: 100%; max-width: 420px; max-height: 90vh; overflow: auto; background: var(--card, #0f2230); border: 1px solid rgba(255,255,255,.1); border-radius: 20px 20px 0 0; padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); animation: wpu .28s cubic-bezier(.2,.8,.2,1); }
+.wp-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.wp-top h3 { margin: 0; }
+.wp-x { padding: 4px 12px; font-size: 1.3rem; line-height: 1; }
+.wp-list { display: grid; gap: 8px; margin: 12px 0; }
+.wp-row { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; text-decoration: none; color: inherit; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 12px 14px; font-weight: 600; min-height: 48px; }
+.wp-row:hover { border-color: var(--lamp, #f6b95e); }
+.wp-row img { border-radius: 8px; }
+.wp-ico { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; background: rgba(246,185,94,.15); color: var(--lamp, #f6b95e); }
+.wp-qie { border-top: 1px solid rgba(255,255,255,.1); padding-top: 12px; display: grid; gap: 6px; }
+.wp-qie p { margin: 0; }
+.wp-err { color: #ff8f8f; }
+@media (min-width: 640px) { .wp-back { align-items: center; padding: 20px; } .wp { border-radius: 20px; } }
+@keyframes wpf { from { opacity: 0 } }
+@keyframes wpu { from { transform: translateY(30px); opacity: 0 } }
