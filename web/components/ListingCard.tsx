@@ -1,5 +1,6 @@
 "use client";
 
+import RulesList from "@/components/RulesList";
 import { useState } from "react";
 import { useAccount, useReadContract } from "wagmi";
 import { formatEther } from "viem";
@@ -65,7 +66,7 @@ export default function ListingCard({ listing, media }: { listing: Listing; medi
         {media?.houseRules && (
           <details className="lc-rules">
             <summary>House rules</summary>
-            <p>{media.houseRules}</p>
+            <RulesList text={media.houseRules} />
             <div className="lc-note">
               <span className="lc-note-ico" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="16" height="16">

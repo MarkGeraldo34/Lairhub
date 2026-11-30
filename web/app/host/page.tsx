@@ -1,5 +1,6 @@
 "use client";
 
+import RulesEditor from "@/components/RulesEditor";
 import LocationSearch from "@/components/LocationSearch";
 import { useState } from "react";
 import { useAccount } from "wagmi";
@@ -83,14 +84,8 @@ export default function Host() {
         </div>
         <label>
           House rules
-          <textarea
-            value={rules}
-            onChange={(e) => setRules(e.target.value)}
-            placeholder={"Check-in after 6pm, check-out by 10am.\nNo smoking indoors. Quiet after 10pm."}
-            rows={4}
-            maxLength={MAX_RULES}
-          />
-          {rules.trim() && !rulesOk && (
+          <RulesEditor value={rules} onChange={setRules} maxLength={MAX_RULES} />
+          {rules.replace(/[•\s]/g, "") && !rulesOk && (
             <span className="err small">Please write at least {MIN_RULES} characters.</span>
           )}
         </label>

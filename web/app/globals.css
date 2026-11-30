@@ -361,7 +361,7 @@ html[data-scrolled="false"] .bar { background: transparent; border-color: transp
 .lc-rules summary::after { content: "+"; font-weight: 700; transition: transform .3s; }
 .lc-rules[open] summary::after { transform: rotate(45deg); }
 .lc-rules summary:hover { background: rgba(246, 185, 94, 0.16); }
-.lc-rules p { margin: 10px 2px 0; white-space: pre-wrap; color: #c3d6df; }
+
 
 /* the "ticket": perforated tear line with punched notches */
 .lc-ticket { position: relative; z-index: 1; margin-top: 16px; padding: 18px 18px 16px; border-top: 2px dashed rgba(143, 176, 191, 0.28); background: rgba(5, 14, 20, 0.45); }
@@ -413,3 +413,11 @@ html[data-scrolled="false"] .bar { background: transparent; border-color: transp
 .form .ls { max-width: none; }
 .form .ls-panel { z-index: 20; }
 .form .ls-panel { background: #0b1a24; backdrop-filter: none; }
+
+/* House rules as bullets */
+.rules { list-style: none; margin: 10px 0 2px; padding: 14px 16px; display: grid; gap: 11px; color: #c3d6df; }
+.rules li { position: relative; padding-left: 22px; line-height: 1.45; animation: ruleIn .35s ease both; animation-delay: calc(var(--i, 0) * 60ms); }
+.rules li::before { content: ""; position: absolute; left: 3px; top: 0.5em; width: 7px; height: 7px; border-radius: 50%; background: var(--lamp); box-shadow: 0 0 0 3px rgba(246, 185, 94, 0.18), 0 0 10px rgba(246, 185, 94, 0.5); }
+.rules-in { line-height: 1.6; }
+@keyframes ruleIn { from { opacity: 0; transform: translateX(-6px); } }
+@media (prefers-reduced-motion: reduce) { .rules li { animation: none; } }

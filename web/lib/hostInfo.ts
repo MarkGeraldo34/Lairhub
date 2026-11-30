@@ -15,7 +15,12 @@ export function normalizePhone(input: string): string | null {
 }
 
 export function cleanRules(input: string): string | null {
-  const t = input.trim();
+  // One rule per line; bullets typed by the editor are stripped before saving.
+  const t = input
+    .split("\n")
+    .map((l) => l.replace(/^\s*[•\-*]\s*/, "").trim())
+    .filter(Boolean)
+    .join("\n");
   return t.length >= MIN_RULES && t.length <= MAX_RULES ? t : null;
 }
 
