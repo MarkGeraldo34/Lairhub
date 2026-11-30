@@ -35,10 +35,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Providers>
           <Header />
           <main className="wrap">{children}</main>
-          <footer className="wrap foot">
-            Payments are held by the StayEscrow contract on QIE and released to the host only after you confirm your stay
-            (from 09:00 UTC the morning after your night).
-          </footer>
         </Providers>
       </body>
     </html>

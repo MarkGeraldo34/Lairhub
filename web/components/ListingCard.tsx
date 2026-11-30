@@ -103,7 +103,6 @@ export default function ListingCard({ listing, media }: { listing: Listing; medi
               onDone={() => setDate("")}
             />
           )}
-          <p className="lc-escrow">🔒 Held in escrow until you confirm your stay</p>
         </div>
       ) : (
         <div className="lc-ticket">

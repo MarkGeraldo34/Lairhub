@@ -22,7 +22,6 @@ export default function DeleteListing({ listing, compact }: { listing: Listing; 
         <button type="button" className="danger" disabled title="A guest has paid for this listing">
           Delete listing
         </button>
-        <p className="muted small">Can&apos;t delete: a guest has paid for this listing.</p>
       </div>
     );
   }

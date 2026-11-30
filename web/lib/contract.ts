@@ -29,10 +29,10 @@ export const STATUS = ["None", "Booked", "Paid out", "Cancelled", "Disputed", "R
 export const BOOKED = 1;
 
 // Must mirror the contract.
-// The guest can confirm from 09:00 UTC the morning after the night (releaseAt) and the host is paid
+// The guest can confirm from 06:00 UTC the morning after the night (releaseAt) and the host is paid
 // at once. If the guest neither confirms nor disputes within 24h, anyone can release (autoReleaseAt).
 export const DAY = 86400;
-export const RELEASE_OFFSET = 9 * 3600;
+export const RELEASE_OFFSET = 6 * 3600;
 export const CONFIRM_WINDOW = 24 * 3600;
 export const FREE_CANCEL_WINDOW = 24 * 3600;
 export const releaseAtOf = (night: number) => (night + 1) * DAY + RELEASE_OFFSET;

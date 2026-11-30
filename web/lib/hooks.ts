@@ -26,7 +26,7 @@ export type BookingRow = {
   night: number;
   feeBps: number;
   status: number;
-  /** Guest can confirm from here (09:00 UTC the morning after). */
+  /** Guest can confirm from here (06:00 UTC the morning after). */
   releaseAt: number;
   /** If the guest hasn't confirmed or disputed by here, the host can be paid anyway. */
   autoReleaseAt: number;
