@@ -8,6 +8,7 @@ export const abi = parseAbi([
   "function listings(uint256) view returns (address host, uint128 pricePerNight, bool active, string title, string area, string metadataURI)",
   "function bookings(uint256) view returns (uint256 listingId, address guest, address host, uint128 amount, uint64 night, uint16 feeBps, uint8 status)",
   "function nightTaken(uint256, uint64) view returns (bool)",
+  "function activeBooking(uint256) view returns (uint256)",
   "function pending(address) view returns (uint256)",
   "function createListing(string title, string area, string metadataURI, uint128 pricePerNight) returns (uint256)",
   "function updateListing(uint256 id, uint128 pricePerNight, bool active, string metadataURI)",

@@ -27,6 +27,26 @@ export default function ListingCard({ listing, media }: { listing: Listing; medi
 
   const mine = address?.toLowerCase() === listing.host.toLowerCase();
 
+  // One booking at a time: while a guest holds the room, the card shows it as taken.
+  const active = useReadContract({
+    ...CONTRACT,
+    functionName: "activeBooking",
+    args: [BigInt(listing.id)],
+    query: { refetchInterval: 20_000 },
+  });
+  const activeId = (active.data as bigint | undefined) ?? 0n;
+  const held = useReadContract({
+    ...CONTRACT,
+    functionName: "bookings",
+    args: [activeId],
+    query: { enabled: activeId > 0n },
+  });
+  const booked = activeId > 0n;
+  const heldRow = held.data as readonly [bigint, `0x${string}`, `0x${string}`, bigint, bigint, number, number] | undefined;
+  const heldNight = heldRow ? Number(heldRow[4]) : null;
+  const inUse = heldNight !== null && Date.now() / 1000 >= heldNight * 86400;
+  const bookedByMe = !!heldRow && address?.toLowerCase() === heldRow[1].toLowerCase();
+
   // A colour for the host's avatar, derived from their address.
   const hue = parseInt(listing.host.slice(2, 8), 16) % 360;
   const avatar = `linear-gradient(135deg, hsl(${hue} 70% 62%), hsl(${(hue + 55) % 360} 70% 42%))`;
@@ -40,9 +60,15 @@ export default function ListingCard({ listing, media }: { listing: Listing; medi
   }
 
   return (
-    <article className="lc" onPointerMove={spot}>
+    <article className={`lc${booked ? " is-booked" : ""}`} onPointerMove={spot}>
       <div className="lc-media">
         {media ? <Gallery media={media} title={listing.title} /> : <div className="lc-noimg" />}
+        {booked && (
+          <span className={`lc-stamp${inUse ? " live" : ""}`} aria-label={inUse ? "Room in use" : "Room booked"}>
+            <i />
+            {inUse ? "In use" : "Booked"}
+          </span>
+        )}
         <div className="lc-chips">
         <span className="lc-chip lc-area">
           <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
@@ -83,18 +109,37 @@ export default function ListingCard({ listing, media }: { listing: Listing; medi
 
       {listing.active ? (
         <div className="lc-ticket">
+          {booked ? (
+            <div className={`lc-taken${inUse ? " live" : ""}`}>
+              <span className="lc-taken-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20">
+                  <path d="M4 20V8l8-5 8 5v12M9 20v-6h6v6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" />
+                </svg>
+              </span>
+              <div>
+                <strong>{bookedByMe ? "You booked this room" : inUse ? "A guest is staying here" : "This room is booked"}</strong>
+                <span>
+                  {heldNight !== null ? `${inUse ? "Night of" : "Reserved for"} ${formatNight(heldNight)}. ` : ""}
+                  One guest at a time, it opens again after the stay.
+                </span>
+              </div>
+            </div>
+          ) : (
+            <>
           <label>
             Pick your night
             <input type="date" min={nightToISO(todayNight())} value={date} onChange={(e) => setDate(e.target.value)} />
           </label>
           {valid && taken.data === true && <p className="err small">That night is already booked.</p>}
           {valid && taken.data === false && <p className="ok small">{formatNight(night!)} is free.</p>}
+            </>
+          )}
           {mine ? (
             <>
               <p className="small muted">This is your listing.</p>
               <DeleteListing listing={listing} />
             </>
-          ) : !isConnected ? (
+          ) : booked ? null : !isConnected ? (
             <p className="small muted">Connect your wallet to book.</p>
           ) : (
             <TxButton
