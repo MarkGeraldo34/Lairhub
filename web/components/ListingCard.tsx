@@ -110,20 +110,27 @@ export default function ListingCard({ listing, media }: { listing: Listing; medi
       {listing.active ? (
         <div className="lc-ticket">
           {booked ? (
-            <div className={`lc-taken${inUse ? " live" : ""}`}>
-              <span className="lc-taken-ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20">
-                  <path d="M4 20V8l8-5 8 5v12M9 20v-6h6v6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" />
-                </svg>
-              </span>
-              <div>
-                <strong>{bookedByMe ? "You booked this room" : inUse ? "A guest is staying here" : "This room is booked"}</strong>
-                <span>
-                  {heldNight !== null ? `${inUse ? "Night of" : "Reserved for"} ${formatNight(heldNight)}. ` : ""}
-                  One guest at a time, it opens again after the stay.
+            <details className={`lc-taken${inUse ? " live" : ""}`}>
+              <summary>
+                <span className="lc-taken-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20">
+                    <path d="M4 20V8l8-5 8 5v12M9 20v-6h6v6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" />
+                  </svg>
                 </span>
+                <strong>{bookedByMe ? "You booked this room" : inUse ? "A guest is staying here" : "This room is booked"}</strong>
+                <svg className="lc-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </summary>
+              <div className="lc-taken-body">
+                {heldNight !== null && (
+                  <p>
+                    <b>{inUse ? "Night of" : "Reserved for"}</b> {formatNight(heldNight)}
+                  </p>
+                )}
+                <p>One guest at a time. The room opens again after the stay.</p>
               </div>
-            </div>
+            </details>
           ) : (
             <>
           <label>

@@ -504,3 +504,18 @@ html[data-scrolled="false"] .bar { background: transparent; border-color: transp
 .ft-col a:hover { color: var(--text); transform: translateX(3px); }
 .ft-base { display: flex; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; margin-top: 36px; padding-top: 18px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(31, 61, 77, 0.6); color: var(--muted); font-size: 0.8rem; }
 @media (max-width: 760px) { .ft-in { grid-template-columns: 1fr 1fr; } .ft-brand { grid-column: 1 / -1; } .ft { margin-top: 50px; } }
+
+/* Booked panel as a dropdown */
+details.lc-taken { display: block; padding: 0; overflow: hidden; }
+details.lc-taken > summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 10px 12px; cursor: pointer; user-select: none; }
+details.lc-taken > summary::-webkit-details-marker { display: none; }
+details.lc-taken > summary strong { flex: 1; margin: 0; font-size: 0.93rem; }
+details.lc-taken .lc-taken-ico { width: 32px; height: 32px; }
+.lc-chev { flex: none; color: var(--muted); transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+details.lc-taken[open] .lc-chev { transform: rotate(180deg); color: var(--lamp); }
+details.lc-taken > summary:focus-visible { outline: 2px solid var(--lamp); outline-offset: -2px; border-radius: 14px; }
+.lc-taken-body { padding: 0 14px 14px 56px; display: grid; gap: 6px; animation: takenIn .28s ease both; }
+.lc-taken-body p { margin: 0; font-size: 0.82rem; line-height: 1.45; color: var(--muted); }
+.lc-taken-body b { color: var(--text); font-weight: 600; }
+@keyframes takenIn { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .lc-taken-body { animation: none; } .lc-chev { transition: none; } }
