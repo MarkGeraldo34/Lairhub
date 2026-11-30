@@ -406,3 +406,10 @@ html[data-scrolled="false"] .bar { background: transparent; border-color: transp
 @media (min-width: 640px) { .wp-back { align-items: center; padding: 20px; } .wp { border-radius: 20px; } }
 @keyframes wpf { from { opacity: 0 } }
 @keyframes wpu { from { transform: translateY(30px); opacity: 0 } }
+
+/* Host form: location search field */
+.form .field { display: block; font-size: 0.9rem; margin-bottom: 14px; }
+.form .field > span { display: block; margin-bottom: 6px; }
+.form .ls { max-width: none; }
+.form .ls-panel { z-index: 20; }
+.form .ls-panel { background: #0b1a24; backdrop-filter: none; }

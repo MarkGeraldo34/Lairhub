@@ -69,9 +69,11 @@ const ICON: Record<Kind, string> = { city: "◆", state: "▣", area: "●" };
 export default function LocationSearch({
   value,
   onChange,
+  placeholder = "Where are you staying tonight?",
 }: {
   value: string;
   onChange: (v: string) => void;
+  placeholder?: string;
 }) {
   const id = useId();
   const [open, setOpen] = useState(false);
@@ -164,7 +166,7 @@ export default function LocationSearch({
           aria-activedescendant={open && flat[active] ? `${id}-opt-${active}` : undefined}
           aria-label="Search by location"
           autoComplete="off"
-          placeholder="Where are you staying tonight?"
+          placeholder={placeholder}
           value={value}
           onFocus={show}
           onClick={show}

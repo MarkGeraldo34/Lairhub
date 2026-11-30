@@ -1,5 +1,6 @@
 "use client";
 
+import LocationSearch from "@/components/LocationSearch";
 import { useState } from "react";
 import { useAccount } from "wagmi";
 import { formatEther, parseEther } from "viem";
@@ -11,7 +12,6 @@ import DeleteListing from "@/components/DeleteListing";
 import { useBookings, useListings } from "@/lib/hooks";
 import { BOOKED, STATUS } from "@/lib/contract";
 import { formatNight, formatTime, shortAddr } from "@/lib/format";
-import { NIGERIAN_LOCATIONS } from "@/lib/locations";
 import { mediaId } from "@/lib/media";
 import { MAX_RULES, MIN_RULES, cleanRules, normalizePhone } from "@/lib/hostInfo";
 
@@ -55,24 +55,13 @@ export default function Host() {
       <PendingBanner />
       <div className="card form">
         <label>
-          Exact town
-          <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Ikeja" />
-        </label>
-        <label>
           Area
-          <input
-            value={area}
-            onChange={(e) => setArea(e.target.value)}
-            placeholder="Lekki Phase 1, Lagos"
-            list="ng-locations-host"
-            autoComplete="off"
-          />
-          <datalist id="ng-locations-host">
-            {NIGERIAN_LOCATIONS.map((loc) => (
-              <option key={loc} value={loc} />
-            ))}
-          </datalist>
+          <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Lekki Phase 1" autoComplete="off" />
         </label>
+        <div className="field">
+          <span id="town-lbl">Exact town</span>
+          <LocationSearch value={area} onChange={setArea} placeholder="Search your town, e.g. Ikeja, Lagos" />
+        </div>
         <label>
           Price per night (QIE)
           <input value={price} onChange={(e) => setPrice(e.target.value)} placeholder="25" inputMode="decimal" />
