@@ -43,16 +43,18 @@ export default function ListingCard({ listing, media }: { listing: Listing; medi
     <article className="lc" onPointerMove={spot}>
       <div className="lc-media">
         {media ? <Gallery media={media} title={listing.title} /> : <div className="lc-noimg" />}
+        <div className="lc-chips">
         <span className="lc-chip lc-area">
           <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
             <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
             <circle cx="12" cy="9.5" r="2.4" fill="none" stroke="currentColor" strokeWidth="2" />
           </svg>
-          {listing.area}
+          <span className="lc-ct">{listing.area}</span>
         </span>
         <span className="lc-chip lc-price">
           <b>{formatEther(listing.price)}</b> QIE <i>per night</i>
         </span>
+        </div>
       </div>
 
       <div className="lc-body">

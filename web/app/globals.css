@@ -457,3 +457,11 @@ html[data-scrolled="false"] .bar { background: transparent; border-color: transp
 .hp .field { display: block; font-size: 0.9rem; }
 .hp .field > span { display: block; margin-bottom: 6px; }
 .hp .ls-panel { background: #0b1a24; backdrop-filter: none; }
+
+/* Listing card: area and price pills share one row and never overlap */
+.lc-chips { position: absolute; z-index: 2; top: 12px; left: 12px; right: 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; pointer-events: none; }
+.lc-chips .lc-chip { position: static; max-width: none; }
+.lc-chips .lc-area { flex: 0 1 auto; min-width: 0; }
+.lc-chips .lc-ct { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.lc-chips .lc-price { flex: 0 0 auto; white-space: nowrap; }
+@media (max-width: 380px) { .lc-chips .lc-price i { display: none; } }
