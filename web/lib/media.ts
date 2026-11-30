@@ -7,7 +7,7 @@ export const MAX_PHOTOS = 12;
 export const MIN_VIDEO_SECONDS = 8;
 export const MAX_VIDEO_MB = 95;
 
-export type Media = { photos: string[]; video: string; videoSeconds: number; houseRules?: string };
+export type Media = { photos: string[]; video: string; videoSeconds: number; houseRules?: string; hostName?: string };
 
 /** On-chain listing uri looks like "media:<id>". Anything else (old listings) has no verified media. */
 export function mediaId(uri: string): string | null {
@@ -96,13 +96,14 @@ export async function createManifest(
   video: string,
   videoSeconds: number,
   houseRules: string,
+  hostName: string,
   phone: string,
   tgToken: string,
 ): Promise<string> {
   const r = await fetch("/api/media/manifest", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ photos, video, videoSeconds, houseRules, phone, tgToken }),
+    body: JSON.stringify({ photos, video, videoSeconds, houseRules, hostName, phone, tgToken }),
   });
   const j = await r.json();
   if (!r.ok) throw new Error(j.error || "Could not save media");

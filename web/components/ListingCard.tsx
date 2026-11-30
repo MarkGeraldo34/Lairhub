@@ -60,7 +60,7 @@ export default function ListingCard({ listing, media }: { listing: Listing; medi
         <div className="lc-host">
           <span className="lc-av" style={{ background: avatar }} aria-hidden="true" />
           <span>
-            Hosted by <b>{shortAddr(listing.host)}</b>
+            Hosted by <b>{media?.hostName || shortAddr(listing.host)}</b>
           </span>
         </div>
         {media?.houseRules && (

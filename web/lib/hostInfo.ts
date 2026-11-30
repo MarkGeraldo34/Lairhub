@@ -27,3 +27,14 @@ export function cleanRules(input: string): string | null {
 /** The text a guest signs to prove which wallet is asking for the host's number. */
 export const contactMessage = (listingId: number, address: string, ts: number) =>
   `LairHub: show host contact\nListing: ${listingId}\nWallet: ${address}\nTime: ${ts}`;
+
+export const MIN_NAME = 2;
+export const MAX_NAME = 40;
+
+/** The name or username guests see instead of the wallet address. 2–40 characters, no links. */
+export function cleanName(input: string): string | null {
+  const t = input.trim().replace(/\s+/g, " ");
+  if (t.length < MIN_NAME || t.length > MAX_NAME) return null;
+  if (/https?:|www\.|@.*\.|0x[a-fA-F0-9]{8,}/.test(t)) return null;
+  return t;
+}

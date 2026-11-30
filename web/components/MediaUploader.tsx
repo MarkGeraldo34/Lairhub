@@ -23,12 +23,14 @@ const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).p
  */
 export default function MediaUploader({
   rules,
+  hostName,
   phone,
   tgToken,
   onChange,
 }: {
   /** Cleaned house rules / phone — empty string while invalid. The listing is only saved when both are valid. */
   rules: string;
+  hostName: string;
   phone: string;
   /** Token proving `phone` was verified via Telegram — empty until then. */
   tgToken: string;
@@ -46,7 +48,7 @@ export default function MediaUploader({
 
   const keys = photos.filter((p) => p.key).map((p) => p.key!);
   const videoKey = video?.key;
-  const signature = keys.length >= MIN_PHOTOS && videoKey && rules && phone && tgToken ? `${keys.join(",")}|${videoKey}|${rules}|${phone}|${tgToken}` : "";
+  const signature = keys.length >= MIN_PHOTOS && videoKey && rules && hostName && phone && tgToken ? `${keys.join(",")}|${videoKey}|${rules}|${hostName}|${phone}|${tgToken}` : "";
 
   useEffect(() => {
     onChange(null);
@@ -57,7 +59,7 @@ export default function MediaUploader({
     setSaving(true);
     // Wait for the host to stop typing before saving.
     const t = setTimeout(() => {
-      createManifest(keys, videoKey!, video.seconds, rules, phone, tgToken)
+      createManifest(keys, videoKey!, video.seconds, rules, hostName, phone, tgToken)
         .then((id) => {
           if (!live) return;
           setReady(true);
@@ -212,7 +214,7 @@ export default function MediaUploader({
             ? "Everything saved — you can publish."
             : saveErr
               ? ""
-              : `To publish: ${MIN_PHOTOS}+ photos, an ${MIN_VIDEO_SECONDS}s+ video, a Telegram-verified phone number and house rules.`}
+              : `To publish: ${MIN_PHOTOS}+ photos, an ${MIN_VIDEO_SECONDS}s+ video, your name, a Telegram-verified phone number and house rules.`}
       </p>
       {saveErr && <p className="err small">{saveErr}</p>}
     </div>

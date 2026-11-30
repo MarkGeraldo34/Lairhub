@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { TOKEN_RE, VERIFIED_TTL_MS, getJson, type TgRecord } from "@/lib/telegramServer";
-import { cleanRules, normalizePhone } from "@/lib/hostInfo";
+import { cleanName, cleanRules, normalizePhone } from "@/lib/hostInfo";
 import { FILE_KEY, MAX_PHOTOS, MIN_PHOTOS, MIN_VIDEO_SECONDS, bucket } from "@/lib/mediaServer";
 
 export const dynamic = "force-dynamic";
@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
  * as the listing uri ("media:<id>"). The site only shows listings whose manifest passes these rules.
  */
 export async function POST(req: Request) {
-  let body: { photos?: unknown; video?: unknown; videoSeconds?: unknown; houseRules?: unknown; phone?: unknown; tgToken?: unknown };
+  let body: { photos?: unknown; video?: unknown; videoSeconds?: unknown; houseRules?: unknown; hostName?: unknown; phone?: unknown; tgToken?: unknown };
   try {
     body = await req.json();
   } catch {
@@ -22,8 +22,10 @@ export async function POST(req: Request) {
   const seconds = Number(body.videoSeconds);
 
   const houseRules = cleanRules(typeof body.houseRules === "string" ? body.houseRules : "");
+  const hostName = cleanName(typeof body.hostName === "string" ? body.hostName : "");
   const phone = normalizePhone(typeof body.phone === "string" ? body.phone : "");
   if (!houseRules) return NextResponse.json({ error: "House rules are required (10–1000 characters)" }, { status: 422 });
+  if (!hostName) return NextResponse.json({ error: "Your name is required (2–40 characters, no links)" }, { status: 422 });
   if (!phone) return NextResponse.json({ error: "A valid phone number is required" }, { status: 422 });
 
   // The phone must have been proven via the Telegram bot, and be the same number that is being published.
@@ -52,7 +54,7 @@ export async function POST(req: Request) {
   if (heads.some((h: unknown) => !h)) return NextResponse.json({ error: "A file was not uploaded" }, { status: 422 });
 
   const id = crypto.randomUUID();
-  const manifest = { v: 1, photos: uniquePhotos, video, videoSeconds: Math.round(seconds), houseRules, createdAt: Date.now() };
+  const manifest = { v: 1, photos: uniquePhotos, video, videoSeconds: Math.round(seconds), houseRules, hostName, createdAt: Date.now() };
   await b.put(`m-${id}.json`, JSON.stringify(manifest), { httpMetadata: { contentType: "application/json" } });
   // The phone number is stored apart from the public manifest and only released to guests who have booked.
   await b.put(`ph-${id}.json`, JSON.stringify({ phone }), { httpMetadata: { contentType: "application/json" } });
