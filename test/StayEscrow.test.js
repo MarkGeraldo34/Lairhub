@@ -5,8 +5,8 @@ const { time, loadFixture } = require("@nomicfoundation/hardhat-network-helpers"
 const DAY = 86400;
 const PRICE = ethers.parseEther("10");
 const FEE = (amount) => (amount * 500n) / 10000n;
-// 09:00 UTC the morning after `night`: the guest can confirm from here
-const morning = (night) => (night + 1) * DAY + 9 * 3600;
+// 06:00 UTC the morning after `night`: the guest can confirm from here
+const morning = (night) => (night + 1) * DAY + 6 * 3600;
 // end of the 24h confirm window: the host can be paid without confirmation from here
 const autoRelease = (night) => morning(night) + DAY;
 
@@ -32,7 +32,21 @@ describe("StayEscrow", () => {
         stay,
         "NightUnavailable"
       );
-      await stay.connect(other).bookNight(1, night + 1, { value: PRICE }); // a different night is free
+      // a listing holds one booking at a time, so a different night is refused too
+      await expect(stay.connect(other).bookNight(1, night + 1, { value: PRICE })).to.be.revertedWithCustomError(
+        stay,
+        "ListingBooked"
+      );
+      expect(await stay.activeBooking(1)).to.equal(1);
+    });
+
+    it("frees the listing again once the booking is paid out", async () => {
+      const { stay, guest, other, today } = await loadFixture(deploy);
+      await stay.connect(guest).bookNight(1, today + 2, { value: PRICE });
+      await time.increaseTo(morning(today + 2) + 3600);
+      await stay.connect(guest).confirmStay(1);
+      expect(await stay.activeBooking(1)).to.equal(0);
+      await stay.connect(other).bookNight(1, today + 5, { value: PRICE });
     });
 
     it("rejects wrong payment, own listing, past nights and inactive listings", async () => {
@@ -193,9 +207,10 @@ describe("StayEscrow", () => {
     });
 
     it("can be raised in the morning, but not once the confirm window has closed", async () => {
-      const { stay, guest, other, today } = await loadFixture(deploy);
+      const { stay, host, guest, other, today } = await loadFixture(deploy);
       await stay.connect(guest).bookNight(1, today + 2, { value: PRICE });
-      await stay.connect(other).bookNight(1, today + 3, { value: PRICE });
+      await stay.connect(host).createListing("Second room", "Ikeja, Lagos", "ipfs://meta2", PRICE);
+      await stay.connect(other).bookNight(2, today + 3, { value: PRICE });
 
       await time.increaseTo(morning(today + 2) + 3600); // morning after night 1: still disputable
       await stay.connect(guest).dispute(1);

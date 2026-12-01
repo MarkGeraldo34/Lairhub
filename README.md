@@ -15,12 +15,12 @@ keeper-cron/               tiny scheduled Cloudflare Worker that calls /api/keep
 1. Host publishes a listing (title, neighbourhood, price per night).
 2. Guest picks a UTC night and pays the exact price → funds sit in the contract.
 3. Guest can cancel for a full refund up to 24h before the night; the host can cancel any time before the morning after (guest always refunded).
-4. From **09:00 UTC the morning after** the night the guest can **confirm the stay** (`confirmStay`). The host is paid immediately: price minus the platform fee (5% by default, max 10%, locked in at booking time).
+4. From **06:00 UTC the morning after** the night the guest can **confirm the stay** (`confirmStay`). The host is paid immediately: price minus the platform fee (5% by default, max 10%, locked in at booking time).
 5. Instead of confirming, the guest can **report a problem** (`dispute`) any time until the confirm window closes. That freezes the money; the platform owner settles it with `resolve(bookingId, guestBps)`.
 6. **Fallback so a silent guest can't hold a host's money hostage:** if the guest neither confirms nor disputes within 24h of the morning (`CONFIRM_WINDOW`), anyone — the host, or the keeper bot — can call `release()` to pay the host.
 7. If a payout can't be pushed to an address it is parked in `pending` and withdrawn with `withdraw()`.
 
-Timeline for a night on day D (UTC): book → D 00:00 night starts → **D+1 09:00 guest can confirm** → **D+2 09:00 host can collect if the guest stayed silent**.
+Timeline for a night on day D (UTC): book → D 00:00 night starts → **D+1 06:00 guest can confirm** → **D+2 06:00 host can collect if the guest stayed silent**.
 
 ## Setup
 
@@ -75,7 +75,7 @@ npx wrangler secret put CRON_SECRET
 cd ../keeper-cron                               # deploy AFTER the app Worker exists
 npm install
 npx wrangler secret put CRON_SECRET             # same value as above
-npm run deploy                                  # schedules the daily 10:00 UTC trigger
+npm run deploy                                  # schedules the daily 07:00 UTC trigger
 ```
 
 **Option B: automatic deploys from GitHub** (Cloudflare dashboard → Workers & Pages → Create → Import a repository)

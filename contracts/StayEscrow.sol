@@ -10,7 +10,7 @@ import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol
 ///         (identified by its UTC day index).
 ///
 ///         Flow after booking:
-///           - From 09:00 UTC the morning after the night, the guest can `confirmStay` and the
+///           - From 06:00 UTC the morning after the night, the guest can `confirmStay` and the
 ///             host is paid immediately.
 ///           - Until the confirm window closes (24h later) the guest can `dispute` instead,
 ///             which freezes the funds for the platform to settle.
@@ -45,8 +45,8 @@ contract StayEscrow is Ownable, ReentrancyGuard {
         Status status;
     }
 
-    /// @dev The stay can be confirmed from 09:00 UTC on the morning after the night.
-    uint256 public constant RELEASE_OFFSET = 9 hours;
+    /// @dev The stay can be confirmed from 06:00 UTC on the morning after the night.
+    uint256 public constant RELEASE_OFFSET = 6 hours;
     /// @dev After the confirm opens, the guest has this long to confirm or dispute. If they do
     ///      neither, the host can be paid without confirmation.
     uint256 public constant CONFIRM_WINDOW = 24 hours;
@@ -63,6 +63,8 @@ contract StayEscrow is Ownable, ReentrancyGuard {
     mapping(uint256 => Booking) public bookings;
     /// listingId => night => taken
     mapping(uint256 => mapping(uint64 => bool)) public nightTaken;
+    /// listingId => id of the booking currently holding the room (0 = free). A listing takes one booking at a time.
+    mapping(uint256 => uint256) public activeBooking;
     /// Funds that could not be pushed (e.g. recipient reverts) wait here to be pulled.
     mapping(address => uint256) public pending;
 
@@ -83,6 +85,7 @@ contract StayEscrow is Ownable, ReentrancyGuard {
     error BadInput();
     error WrongPayment();
     error NightUnavailable();
+    error ListingBooked();
     error BadStatus();
     error TooEarly();
     error TooLate();
@@ -125,9 +128,11 @@ contract StayEscrow is Ownable, ReentrancyGuard {
         if (msg.value != l.pricePerNight) revert WrongPayment();
         if (night < block.timestamp / 1 days) revert NightUnavailable(); // tonight is the earliest
         if (nightTaken[listingId][night]) revert NightUnavailable();
+        if (activeBooking[listingId] != 0) revert ListingBooked();
 
         nightTaken[listingId][night] = true;
         id = ++bookingCount;
+        activeBooking[listingId] = id;
         bookings[id] = Booking(listingId, msg.sender, l.host, l.pricePerNight, night, feeBps, Status.Booked);
         emit Booked(id, listingId, msg.sender, night, l.pricePerNight);
     }
@@ -163,7 +168,7 @@ contract StayEscrow is Ownable, ReentrancyGuard {
 
     // ───────────────────────────── Payout ─────────────────────────────
 
-    /// @notice Unix time when the guest can start confirming: 09:00 UTC the morning after the night.
+    /// @notice Unix time when the guest can start confirming: 06:00 UTC the morning after the night.
     function releaseTime(uint256 bookingId) public view returns (uint256) {
         return (uint256(bookings[bookingId].night) + 1) * 1 days + RELEASE_OFFSET;
     }
@@ -200,6 +205,7 @@ contract StayEscrow is Ownable, ReentrancyGuard {
         if (guestBps > 10_000) revert BadInput();
 
         b.status = Status.Resolved;
+        activeBooking[b.listingId] = 0;
         uint256 guestAmount = (uint256(b.amount) * guestBps) / 10_000;
         uint256 hostGross = uint256(b.amount) - guestAmount;
         uint256 fee = (hostGross * b.feeBps) / 10_000;
@@ -239,6 +245,7 @@ contract StayEscrow is Ownable, ReentrancyGuard {
 
     function _releaseToHost(uint256 bookingId, Booking storage b) internal {
         b.status = Status.Released;
+        activeBooking[b.listingId] = 0;
         uint256 fee = (uint256(b.amount) * b.feeBps) / 10_000;
         uint256 hostAmount = uint256(b.amount) - fee;
         accruedFees += fee;
@@ -248,6 +255,7 @@ contract StayEscrow is Ownable, ReentrancyGuard {
 
     function _cancel(uint256 bookingId, Booking storage b) internal {
         b.status = Status.Cancelled;
+        activeBooking[b.listingId] = 0;
         nightTaken[b.listingId][b.night] = false;
         _pay(b.guest, b.amount);
         emit Cancelled(bookingId, msg.sender, b.amount);

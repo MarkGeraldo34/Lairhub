@@ -4,9 +4,9 @@
   "main": "src/index.js",
   "compatibility_date": "2025-06-01",
 
-  // Runs daily at 10:00 UTC. Only needed for the fallback payout: bookings whose guest never
+  // Runs daily at 07:00 UTC. Only needed for the fallback payout: bookings whose guest never
   // confirmed or disputed within the 24h confirm window.
-  "triggers": { "crons": ["0 10 * * *"] },
+  "triggers": { "crons": ["0 7 * * *"] },
 
   // Calls the main app Worker directly (no public URL needed). Deploy the "lairhub01" Worker first.
   "services": [{ "binding": "LAIRHUB", "service": "lairhub01" }],
