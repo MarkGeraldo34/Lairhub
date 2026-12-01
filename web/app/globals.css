@@ -541,3 +541,48 @@ details.lc-taken > summary:focus-visible { outline: 2px solid var(--lamp); outli
   .cta h2 { font-size: clamp(2rem, 2.6vw, 2.8rem); }
   .ft-in { gap: 48px; }
 }
+
+/* ===== Location dropdown: motion upgrade (inspired by MotionSites "Travel Booking" popovers) ===== */
+.ls { --out: cubic-bezier(.16, 1, .3, 1); }
+.ls-panel {
+  border-top-width: 1px; border-top-color: var(--line);
+  box-shadow: 0 34px 80px -28px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(246, 185, 94, 0.06), 0 18px 60px -30px rgba(246, 185, 94, 0.25);
+  opacity: 0; transform: translateY(-10px); clip-path: inset(0 0 100% 0 round 16px);
+  transition: opacity .18s ease, transform .2s ease, clip-path .22s ease, visibility 0s linear .22s;
+}
+.ls-panel[data-open="true"] {
+  opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 16px);
+  transition: opacity .3s ease, transform .6s var(--out), clip-path .65s var(--out), visibility 0s;
+}
+/* amber line draws across the top edge as the panel opens */
+.ls-panel::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 2;
+  background: linear-gradient(90deg, var(--lamp), var(--lamp2) 60%, transparent);
+  transform: scaleX(0); transform-origin: left; transition: transform .2s ease;
+}
+.ls-panel[data-open="true"]::before { transform: scaleX(1); transition: transform .7s .08s var(--out); }
+/* rows rise out of a soft blur, one after another */
+.ls-opt, .ls-empty { animation: lsRise .6s var(--out) both; animation-delay: calc(60ms + var(--i, 0) * 34ms); }
+.ls-head { animation: lsWipe .7s var(--out) both; animation-delay: calc(40ms + var(--i, 0) * 34ms); }
+@keyframes lsRise { from { opacity: 0; transform: translateY(12px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes lsWipe { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+/* the active row becomes a raised tile that glides between options */
+.ls-glide {
+  background: linear-gradient(90deg, rgba(246, 185, 94, 0.22), rgba(255, 150, 80, 0.08));
+  box-shadow: inset 3px 0 0 var(--lamp), 0 10px 26px -12px rgba(246, 185, 94, 0.55);
+  transition: transform .32s var(--out), height .32s var(--out), opacity .15s;
+}
+.ls-txt { transition: transform .3s var(--out); }
+.ls-opt[aria-selected="true"] .ls-txt { transform: translateX(4px); }
+.ls-ico { transition: transform .35s var(--out), background .2s; }
+.ls-opt[aria-selected="true"] .ls-ico { transform: scale(1.14) rotate(10deg); }
+.ls-ret { transition: opacity .2s, transform .35s var(--out); }
+/* the pin hops when the field opens, footer slides in last */
+.ls-field[data-open="true"] .ls-pin { animation: lsHop .55s var(--out); }
+@keyframes lsHop { 30% { transform: translateY(-4px) scale(1.12); } 100% { transform: none; } }
+.ls-panel[data-open="true"] .ls-foot { animation: lsRise .6s .35s var(--out) both; }
+@media (prefers-reduced-motion: reduce) {
+  .ls-panel, .ls-panel[data-open="true"], .ls-panel::before, .ls-glide, .ls-txt, .ls-ico, .ls-ret { transition: none; }
+  .ls-opt, .ls-head, .ls-empty, .ls-field[data-open="true"] .ls-pin, .ls-panel[data-open="true"] .ls-foot { animation: none; }
+  .ls-panel { clip-path: none; }
+}
