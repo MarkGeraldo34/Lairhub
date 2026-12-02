@@ -4,7 +4,7 @@ import RulesList from "@/components/RulesList";
 import { useState } from "react";
 import { useAccount, useReadContract } from "wagmi";
 import { formatEther } from "viem";
-import { CONTRACT } from "@/lib/contract";
+import { BOOKED, CONTRACT, releaseAtOf } from "@/lib/contract";
 import { dateToNight, nightToISO, todayNight, formatNight, shortAddr } from "@/lib/format";
 import type { Listing } from "@/lib/hooks";
 import DeleteListing from "./DeleteListing";
@@ -45,6 +45,7 @@ export default function ListingCard({ listing, media }: { listing: Listing; medi
   const heldRow = held.data as readonly [bigint, `0x${string}`, `0x${string}`, bigint, bigint, number, number] | undefined;
   const heldNight = heldRow ? Number(heldRow[4]) : null;
   const inUse = heldNight !== null && Date.now() / 1000 >= heldNight * 86400;
+  const dueToConfirm = !!heldRow && heldRow[6] === BOOKED && heldNight !== null && Date.now() / 1000 >= releaseAtOf(heldNight);
   const bookedByMe = !!heldRow && address?.toLowerCase() === heldRow[1].toLowerCase();
 
   // A colour for the host's avatar, derived from their address.
@@ -110,6 +111,7 @@ export default function ListingCard({ listing, media }: { listing: Listing; medi
       {listing.active ? (
         <div className="lc-ticket">
           {booked ? (
+            <>
             <details className={`lc-taken${inUse ? " live" : ""}`}>
               <summary>
                 <span className="lc-taken-ico" aria-hidden="true">
@@ -131,6 +133,13 @@ export default function ListingCard({ listing, media }: { listing: Listing; medi
                 <p>One guest at a time. The room opens again after the stay.</p>
               </div>
             </details>
+          {bookedByMe && dueToConfirm && (
+            <div className="lc-confirm">
+              <p className="small">Did your stay happen? Confirming pays the host.</p>
+              <TxButton label="Confirm your stay" functionName="confirmStay" args={[activeId]} />
+            </div>
+          )}
+            </>
           ) : (
             <>
           <label>

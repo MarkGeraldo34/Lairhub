@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { useAccount, useDisconnect, useSwitchChain } from "wagmi";
 import WalletPicker from "@/components/WalletPicker";
 import { activeChain } from "@/lib/chains";
-import { configured } from "@/lib/contract";
+import { BOOKED, configured } from "@/lib/contract";
+import { useBookings } from "@/lib/hooks";
 import { shortAddr } from "@/lib/format";
 
 export default function Header() {
@@ -14,11 +15,15 @@ export default function Header() {
   const { disconnect } = useDisconnect();
   const switchChain = useSwitchChain();
 
-  const link = (href: string, label: string) => (
+  const link = (href: string, label: React.ReactNode) => (
     <Link href={href} className={path === href ? "nav on" : "nav"}>
       {label}
     </Link>
   );
+
+  const { bookings } = useBookings();
+  const nowS = Math.floor(Date.now() / 1000);
+  const due = !!address && bookings.some((b) => b.guest.toLowerCase() === address.toLowerCase() && b.status === BOOKED && nowS >= b.releaseAt);
 
   return (
     <>
@@ -29,7 +34,7 @@ export default function Header() {
           </Link>
           <nav>
             {link("/", "Find a bed")}
-            {link("/trips", "My trips")}
+            {link("/trips", due ? <>My trips <i className="due-dot" aria-label="A stay is waiting for your confirmation" /></> : "My trips")}
             {link("/host", "Host")}
           </nav>
           <div className="wallet">

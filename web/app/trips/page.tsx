@@ -52,13 +52,18 @@ export default function Trips() {
                       automatically on {formatTime(b.autoReleaseAt)}.
                     </span>
                   )}
-                  {windowClosed && <span className="muted"> The confirm window has closed; the host can now collect payment.</span>}
+                  {windowClosed && (
+                    <span className="muted">
+                      {" "}
+                      The 24 hour window has passed. You can still confirm now. Otherwise the host can collect the payment at any time.
+                    </span>
+                  )}
                 </div>
                 {b.status !== 3 && <HostContact listingId={b.listingId} />}
               </div>
               <div className="actions">
-                {canConfirm && canDispute && (
-                  <TxButton label="Confirm stay & pay host" functionName="confirmStay" args={[BigInt(b.id)]} />
+                {canConfirm && (
+                  <TxButton label="Confirm stay and pay host" functionName="confirmStay" args={[BigInt(b.id)]} />
                 )}
                 {canCancel && (
                   <TxButton label="Cancel (full refund)" functionName="cancelByGuest" args={[BigInt(b.id)]} variant="ghost" />

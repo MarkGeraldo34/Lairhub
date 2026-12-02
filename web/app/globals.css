@@ -586,3 +586,9 @@ details.lc-taken > summary:focus-visible { outline: 2px solid var(--lamp); outli
   .ls-opt, .ls-head, .ls-empty, .ls-field[data-open="true"] .ls-pin, .ls-panel[data-open="true"] .ls-foot { animation: none; }
   .ls-panel { clip-path: none; }
 }
+
+/* Confirm-your-stay prompts */
+.due-dot { display: inline-block; width: 8px; height: 8px; margin-left: 6px; border-radius: 50%; background: #ff7b7b; box-shadow: 0 0 10px #ff7b7b; vertical-align: middle; animation: pulse 1.6s ease-in-out infinite; }
+.lc-confirm { margin-top: 10px; padding: 12px 14px; border-radius: 14px; background: rgba(246, 185, 94, 0.1); border: 1px solid rgba(246, 185, 94, 0.45); display: grid; gap: 8px; }
+.lc-confirm p { margin: 0; color: var(--text); }
+.lc-confirm button { width: 100%; }
